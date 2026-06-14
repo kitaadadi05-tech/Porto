@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Prasetya Dwi Agustie — IT Service Operation & Web Developer. 5+ years in 24/7 incident management, monitoring systems, and full-stack web development.">
+<meta name="author" content="Prasetya Dwi Agustie">
+<meta property="og:title" content="Prasetya Dwi Agustie — IT Service Operation & Web Developer">
+<meta property="og:description" content="Bridging Operations and Engineering — 5+ Years Keeping Systems Alive.">
+<meta property="og:type" content="website">
+<title>Prasetya Dwi Agustie — IT Service Operation & Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0b1220;
+    --bg-surface: #121a29;
+    --bg-card: #172132;
+    --bg-tag: #1c2738;
+    --accent: #8ec5ff;
+    --accent-dim: #355d89;
+    --accent-glow: rgba(142, 197, 255, 0.08);
+    --text-primary: #edf3fb;
+    --text-secondary: #bfd1e6;
+    --text-muted: #8da1b8;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-accent: rgba(142, 197, 255, 0.18);
+    --font: 'Inter', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── Layout ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── Nav ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,17,23,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+  }
+  nav .inner {
+    max-width: 900px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.04em; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { font-size: 13px; color: var(--text-secondary); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text-primary); text-decoration: none; }
+  .nav-cta {
+    font-size: 12px; font-weight: 500;
+    background: var(--accent); color: #0d1117;
+    padding: 6px 16px; border-radius: var(--radius);
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; text-decoration: none; }
+  .hamburger { display: none; background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 20px; }
+
+  /* ── Hero ── */
+  .hero {
+    padding: 80px 0 64px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-eyebrow {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--accent); letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 600; line-height: 1.15;
+    letter-spacing: -0.02em; margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    font-size: 16px; color: var(--text-secondary);
+    max-width: 560px; line-height: 1.7; margin-bottom: 32px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: var(--radius);
+    font-size: 14px; font-weight: 500; transition: all 0.2s; cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: #0d1117; }
+  .btn-primary:hover { opacity: 0.88; text-decoration: none; }
+  .btn-ghost {
+    background: transparent; color: var(--text-primary);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--border-accent); color: var(--accent); text-decoration: none; }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    margin-top: 48px; overflow: hidden;
+  }
+  .stat {
+    background: var(--bg-surface);
+    padding: 20px 16px; text-align: center;
+  }
+  .stat-num { font-size: 24px; font-weight: 600; color: var(--accent); }
+  .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  /* ── Section ── */
+  .section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+  .section-label {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--accent); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 22px; font-weight: 600;
+    letter-spacing: -0.01em; margin-bottom: 32px;
+  }
+
+  /* ── About ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .about-text p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 16px; font-size: 15px; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .contact-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .contact-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .contact-icon {
+    width: 32px; height: 32px; border-radius: var(--radius);
+    background: var(--bg-tag); display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+  .contact-list a { color: var(--text-secondary); }
+  .contact-list a:hover { color: var(--accent); }
+
+  /* ── Skills ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .skill-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    transition: border-color 0.2s;
+  }
+  .skill-card:hover { border-color: var(--border-accent); }
+  .skill-card-title { font-size: 12px; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-family: var(--mono); font-size: 11px;
+    background: var(--bg-tag); color: var(--text-secondary);
+    padding: 3px 8px; border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── Experience ── */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 140px 1fr;
+    gap: 24px; padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-meta { padding-top: 2px; }
+  .exp-date { font-family: var(--mono); font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+  .exp-company { font-size: 12px; color: var(--accent); margin-top: 6px; font-weight: 500; }
+  .exp-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .exp-current {
+    display: inline-block; font-size: 10px; font-weight: 500;
+    background: var(--accent-glow); color: var(--accent);
+    border: 1px solid var(--border-accent);
+    padding: 2px 8px; border-radius: 20px; margin-left: 8px;
+    vertical-align: middle;
+  }
+  .exp-desc { color: var(--text-secondary); font-size: 14px; line-height: 1.7; margin-bottom: 12px; }
+  .exp-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* ── Projects ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .project-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex; flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: var(--border-accent); transform: translateY(-2px); }
+  .project-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+  .project-icon { font-size: 20px; }
+  .project-links { display: flex; gap: 8px; }
+  .project-link { font-size: 13px; color: var(--text-muted); transition: color 0.2s; }
+  .project-link:hover { color: var(--accent); }
+  .project-name { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .project-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; flex: 1; margin-bottom: 14px; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+
+  /* ── Certifications ── */
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .cert-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex; align-items: flex-start; gap: 14px;
+    transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: var(--border-accent); }
+  .cert-badge {
+    width: 40px; height: 40px; border-radius: var(--radius);
+    background: var(--accent-glow);
+    border: 1px solid var(--border-accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .cert-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .cert-issuer { font-size: 12px; color: var(--text-muted); }
+  .cert-date { font-family: var(--mono); font-size: 11px; color: var(--accent); margin-top: 4px; }
+
+  /* ── Education ── */
+  .edu-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .edu-icon {
+    width: 48px; height: 48px; border-radius: var(--radius-lg);
+    background: var(--accent-glow); border: 1px solid var(--border-accent);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
+  }
+  .edu-degree { font-size: 16px; font-weight: 600; }
+  .edu-school { font-size: 14px; color: var(--text-secondary); margin-top: 2px; }
+  .edu-year { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 4px; }
+
+  /* ── Footer ── */
+  footer {
+    padding: 40px 0; text-align: center;
+    color: var(--text-muted); font-size: 13px;
+  }
+  footer a { color: var(--text-muted); }
+  footer a:hover { color: var(--accent); }
+
+  /* ── Mobile nav ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column; gap: 0;
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+    }
+    .nav-links.open a { padding: 10px 24px; display: block; }
+    .hamburger { display: block; }
+    .nav-cta { display: none; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .about-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 4px; }
+    .exp-meta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .exp-company { margin-top: 0; }
+  }
+
+  @media (max-width: 480px) {
+    .hero { padding: 48px 0 40px; }
+    .section { padding: 48px 0; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav role="navigation" aria-label="Main navigation">
+  <div class="inner">
+    <span class="nav-brand">prasetya.dev</span>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+    </ul>
+    <a href="mailto:prasetyadwiagustie@gmail.com" class="btn btn-primary nav-cta">Hire Me</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="container">
+    <p class="hero-eyebrow">IT Operations · Web Development</p>
+    <h1>Prasetya Dwi<br><span>Agustie</span></h1>
+    <p class="hero-sub">I work at the intersection of service operations and practical web development — keeping systems reliable, solving issues quickly, and building tools that help teams work better.</p>
+    <div class="hero-actions">
+      <a href="mailto:prasetyadwiagustie@gmail.com" class="btn btn-primary">Get in touch</a>
+      <a href="#projects" class="btn btn-ghost">View projects</a>
+      <a href="#certifications" class="btn btn-ghost">View credentials</a>
+    </div>
+    <div class="hero-stats" role="list" aria-label="Career highlights">
+      <div class="stat" role="listitem"><div class="stat-num">5+</div><div class="stat-label">Years in IT</div></div>
+      <div class="stat" role="listitem"><div class="stat-num">3</div><div class="stat-label">Telco companies</div></div>
+      <div class="stat" role="listitem"><div class="stat-num">4</div><div class="stat-label">GitHub projects</div></div>
+      <div class="stat" role="listitem"><div class="stat-num">3</div><div class="stat-label">Certifications</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section" id="about">
+  <div class="container">
+    <p class="section-label">About</p>
+    <h2 class="section-title">Background &amp; focus</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I have more than 5 years of experience in telecom and IT support environments, mainly around incident handling, service monitoring, and customer-facing technical operations.</p>
+        <p>My background is rooted in 24/7 operations — keeping critical services stable, coordinating escalations, and translating operational issues into clear, practical fixes.</p>
+        <p>On the development side, I enjoy building simple web solutions with PHP, Python, JavaScript, and SQL, especially when they improve day-to-day work rather than just looking modern.</p>
+      </div>
+      <div>
+        <ul class="contact-list" aria-label="Contact information">
+          <li>
+            <span class="contact-icon" aria-hidden="true">✉</span>
+            <a href="mailto:prasetyadwiagustie@gmail.com">prasetyadwiagustie@gmail.com</a>
+          </li>
+          <li>
+            <span class="contact-icon" aria-hidden="true">📱</span>
+            <a href="tel:+6285155239333">+62 851 5523 9333</a>
+          </li>
+          <li>
+            <span class="contact-icon" aria-hidden="true">💼</span>
+            <a href="https://linkedin.com/in/prasetyadwiagustie" target="_blank" rel="noopener">linkedin.com/in/prasetyadwiagustie</a>
+          </li>
+          <li>
+            <span class="contact-icon" aria-hidden="true">⌥</span>
+            <a href="https://github.com/prasetyadwiagustie" target="_blank" rel="noopener">github.com/prasetyadwiagustie</a>
+          </li>
+          <li>
+            <span class="contact-icon" aria-hidden="true">📍</span>
+            <span style="color:var(--text-secondary)">Jakarta, Indonesia</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="section" id="skills">
+  <div class="container">
+    <p class="section-label">Skills</p>
+    <h2 class="section-title">Tech stack &amp; capabilities</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-title">Programming</div>
+        <div class="tag-list">
+          <span class="tag">Python</span><span class="tag">PHP</span><span class="tag">SQL</span>
+          <span class="tag">JavaScript</span><span class="tag">ASP.NET</span><span class="tag">CSS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Database</div>
+        <div class="tag-list">
+          <span class="tag">MySQL</span><span class="tag">PostgreSQL</span>
+          <span class="tag">MS SQL Server</span><span class="tag">Oracle</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Monitoring &amp; Ops</div>
+        <div class="tag-list">
+          <span class="tag">Zabbix</span><span class="tag">Nagios</span>
+          <span class="tag">Grafana</span><span class="tag">ServiceNow</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Reporting &amp; Data</div>
+        <div class="tag-list">
+          <span class="tag">Excel Macro</span><span class="tag">Pivot Table</span><span class="tag">SPSS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Web Development</div>
+        <div class="tag-list">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+          <span class="tag">PHP</span><span class="tag">ASP.NET</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Soft Skills</div>
+        <div class="tag-list">
+          <span class="tag">24/7 Incident</span><span class="tag">SLA Mgmt</span>
+          <span class="tag">Root Cause</span><span class="tag">Escalation</span><span class="tag">Reporting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="section" id="experience">
+  <div class="container">
+    <p class="section-label">Experience</p>
+    <h2 class="section-title">Work history</h2>
+    <div class="exp-list" role="list">
+
+      <div class="exp-item" role="listitem">
+        <div class="exp-meta">
+          <div class="exp-date">Apr 2025<br>Present</div>
+          <div class="exp-company">PT XLSmart Telecom</div>
+        </div>
+        <div>
+          <div class="exp-title">IT Service Operation <span class="exp-current">Current</span></div>
+          <p class="exp-desc">Handle and follow up customer complaint tickets for digital services and transactions. Coordinate cross-functional teams for complex issue resolution. Prepare daily reports covering incidents, service requests, and ticket resolution effectiveness.</p>
+          <div class="exp-tools">
+            <span class="tag">ServiceNow</span><span class="tag">Excel</span><span class="tag">Ticketing System</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item" role="listitem">
+        <div class="exp-meta">
+          <div class="exp-date">Mar 2022<br>Apr 2025</div>
+          <div class="exp-company">PT Smartfren Tbk</div>
+        </div>
+        <div>
+          <div class="exp-title">IT Operation Center</div>
+          <p class="exp-desc">Managed 24/7 customer complaints and incidents to ensure rapid resolution and high satisfaction. Oversaw critical transactions (Top Up, Vouchers, MDN, Updates). Monitored server and service availability, delivered real-time reports every 2 hours with in-depth analysis.</p>
+          <div class="exp-tools">
+            <span class="tag">Zabbix</span><span class="tag">Nagios</span><span class="tag">Grafana</span>
+            <span class="tag">ServiceNow</span><span class="tag">Excel Macro</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item" role="listitem">
+        <div class="exp-meta">
+          <div class="exp-date">Jan 2022<br>Mar 2022</div>
+          <div class="exp-company">PT Pratesis</div>
+        </div>
+        <div>
+          <div class="exp-title">B2B Project Lead</div>
+          <p class="exp-desc">Led implementation of Distributor Management System (DMS) for distributors, salesmen, and store owners across Indonesia. Managed UAT, BAU releases, and coordinated with development teams to resolve issues within SLA.</p>
+          <div class="exp-tools">
+            <span class="tag">DMS</span><span class="tag">UAT</span><span class="tag">ServiceNow</span><span class="tag">Excel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item" role="listitem">
+        <div class="exp-meta">
+          <div class="exp-date">Jan 2021<br>Dec 2021</div>
+          <div class="exp-company">PT Pratesis</div>
+        </div>
+        <div>
+          <div class="exp-title">B2B Application Support</div>
+          <p class="exp-desc">Identified and resolved application and system issues through research, debugging, and validation. Supported helpdesk team by handling escalations and coordinating with third-party vendors.</p>
+          <div class="exp-tools">
+            <span class="tag">Debugging</span><span class="tag">Vendor Mgmt</span><span class="tag">System Recovery</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item" role="listitem">
+        <div class="exp-meta">
+          <div class="exp-date">Apr 2020<br>Dec 2020</div>
+          <div class="exp-company">PT Pratesis</div>
+        </div>
+        <div>
+          <div class="exp-title">CC &amp; Complain Master (COSTER)</div>
+          <p class="exp-desc">Handled customer complaints, escalated issues to technical teams, and maintained SLA compliance for ticket resolution with consistent daily reporting.</p>
+          <div class="exp-tools">
+            <span class="tag">SLA</span><span class="tag">Escalation</span><span class="tag">Reporting</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="section" id="projects">
+  <div class="container">
+    <p class="section-label">Projects</p>
+    <h2 class="section-title">GitHub projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-icon" aria-hidden="true">🗂</span>
+          <div class="project-links">
+            <a href="https://github.com/prasetyadwiagustie/spk_karyawan.github.io" target="_blank" rel="noopener" class="project-link" aria-label="SPK Karyawan GitHub repo">↗ GitHub</a>
+          </div>
+        </div>
+        <div class="project-name">SPK Karyawan ⭐</div>
+        <p class="project-desc">Decision Support System for employee evaluation — applies SPK methodology to recommend candidates based on weighted criteria.</p>
+        <div class="project-stack">
+          <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">HTML/CSS</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-icon" aria-hidden="true">📊</span>
+          <div class="project-links">
+            <a href="https://github.com/prasetyadwiagustie/Pendistribusian_Zakat" target="_blank" rel="noopener" class="project-link" aria-label="Pendistribusian Zakat GitHub repo">↗ GitHub</a>
+          </div>
+        </div>
+        <div class="project-name">Pendistribusian Zakat</div>
+        <p class="project-desc">Web application for monitoring zakat distribution — case study for Laznas Inisiatif Zakat Indonesia. Tracks beneficiaries and allocation flow.</p>
+        <div class="project-stack">
+          <span class="tag">PHP</span><span class="tag">MySQL</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-icon" aria-hidden="true">🍽</span>
+          <div class="project-links">
+            <a href="https://github.com/prasetyadwiagustie/DapurRasa" target="_blank" rel="noopener" class="project-link" aria-label="DapurRasa GitHub repo">↗ GitHub</a>
+          </div>
+        </div>
+        <div class="project-name">DapurRasa</div>
+        <p class="project-desc">Culinary web app built with JavaScript — browse recipes and explore Indonesian food culture through an interactive interface.</p>
+        <div class="project-stack">
+          <span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-icon" aria-hidden="true">🧑‍💻</span>
+          <div class="project-links">
+            <a href="https://github.com/prasetyadwiagustie/Portofolio" target="_blank" rel="noopener" class="project-link" aria-label="Portfolio GitHub repo">↗ GitHub</a>
+          </div>
+        </div>
+        <div class="project-name">Portfolio Website</div>
+        <p class="project-desc">Personal portfolio website showcasing projects and professional background — built from scratch with pure HTML and CSS.</p>
+        <div class="project-stack">
+          <span class="tag">HTML</span><span class="tag">CSS</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Certifications & Education -->
+<section class="section" id="certifications">
+  <div class="container">
+    <p class="section-label">Credentials</p>
+    <h2 class="section-title">Certifications &amp; education</h2>
+
+    <div class="cert-grid" style="margin-bottom: 32px;">
+      <div class="cert-card">
+        <div class="cert-badge" aria-hidden="true">🏅</div>
+        <div>
+          <div class="cert-name">Competency Certificate in Web Development</div>
+          <div class="cert-issuer">Badan Nasional Sertifikasi Profesi (BNSP)</div>
+          <div class="cert-date">Feb 2025</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge" aria-hidden="true">🎓</div>
+        <div>
+          <div class="cert-name">CAWD Non-Academic Certificate (Web Development)</div>
+          <div class="cert-issuer">LKP Syntax Training Center</div>
+          <div class="cert-date">Feb 2025</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge" aria-hidden="true">📊</div>
+        <div>
+          <div class="cert-name">Microsoft Excel Intermediate Certificate</div>
+          <div class="cert-issuer">Kaweroo Institute</div>
+          <div class="cert-date">Jun 2024</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon" aria-hidden="true">🎓</div>
+      <div>
+        <div class="edu-degree">Bachelor's Degree — Information Technology</div>
+        <div class="edu-school">Universitas Pamulang</div>
+        <div class="edu-year">2015 – 2019</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>Built by <a href="https://github.com/prasetyadwiagustie">Prasetya Dwi Agustie</a> · <a href="mailto:prasetyadwiagustie@gmail.com">prasetyadwiagustie@gmail.com</a></p>
+    <p style="margin-top: 8px; font-size: 12px;">Jakarta, Indonesia · Open to opportunities</p>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+  hamburger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
+  });
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', false);
+    });
+  });
+</script>
+
+</body>
+</html>
